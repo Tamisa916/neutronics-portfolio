@@ -1,0 +1,13 @@
+name: nx
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - openmc=0.16
+  - numpy
+  - matplotlib
+  - pandas
+  - jupyter
+  - pip
+  - pip:
+      - openmc_data_downloader
