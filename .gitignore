@@ -3,3 +3,5 @@
 !environment.yml
 __pycache__/
 .ipynb_checkpoints/
+__pycache__/
+*.h5

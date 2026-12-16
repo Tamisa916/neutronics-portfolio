@@ -1,0 +1,36 @@
+# Lesson 1: Godiva from scratch
+
+Every OpenMC simulation is 4 input pieces, then a run, then post-processing:
+
+| Step | File | Python object | Writes | Question it answers |
+|---|---|---|---|---|
+| 1 | step1_materials.py | `openmc.Material` | materials.xml | What is it made of? |
+| 2 | step2_geometry.py | `Sphere` → region → `Cell` → `Geometry` | geometry.xml | Where is it? |
+| 3 | step3_settings.py | `openmc.Settings` | settings.xml | How should the simulation run? |
+| 4 | step4_tallies.py | `openmc.Tally` | tallies.xml | What do I want to measure? |
+| 5 | step5_run.sh | `openmc` executable | statepoint.*.h5 | (runs the transport) |
+| 6 | step6_results.py | `openmc.StatePoint` | plots | What did it find? |
+
+Key point: the Python API only *writes XML files*. The `openmc` executable reads the XML files and runs the transport.
+
+Run any step:
+```bash
+export OPENMC_CROSS_SECTIONS=$HOME/nuclear_data/endfb81/cross_sections.xml
+python step1_materials.py
+```
+
+## Step 1: materials
+- Composition in atom densities, unit atoms/(barn·cm) = 1e24 atoms/cm³.
+- `set_density("sum")` means total density = sum of the nuclide densities → 18.74 g/cm³ (uranium metal ≈ 19 g/cm³, so this is plausible).
+- `depletable="true"` matters only for burnup calculations.
+
+## Step 2: geometry
+- Surface → region (`-s` inside, `+s` outside) → cell (region + fill) → geometry.
+- `boundary_type="vacuum"`: neutrons crossing this surface are killed. This is how **leakage** enters the model.
+- Always plot the geometry before running (geometry_xy.png). Most beginner errors are geometry errors.
+- Version gotcha: OpenMC 0.16 uses `openmc.SlicePlot()`. Older tutorials use `openmc.Plot()`.
+
+## Check questions (steps 1–2)
+1. The cell's region in geometry.xml is `"-1"`. What would `"+1"` mean, and why would that model break?
+2. Using the atom densities above, roughly what is the U-235 enrichment in atom %?
+3. If you deleted `boundary_type="vacuum"`, what do you think OpenMC would do with a neutron that reaches r = 8.74 cm?
