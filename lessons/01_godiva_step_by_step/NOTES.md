@@ -58,3 +58,18 @@ Lesson: OpenMC checks for these mistakes and stops, but only for gross errors. A
 1. The entropy mesh spans −9 to +9 cm. Why not −50 to +50 cm?
 2. If you set `inactive = 0`, would the final k-eff be too high, too low, or unaffected? Why?
 3. Why is a point source at the centre a deliberately bad first guess for this sphere?
+
+## Step 3b: watching the source converge (step3b_watch_source.py)
+| batch | k of that batch | Shannon entropy |
+|---|---|---|
+| 1 | 1.351 | 6.89 |
+| 2 | 1.171 | 7.60 |
+| 3 | 1.083 | 7.82 |
+| 5 | 1.002 | 7.94 |
+| 20 | 1.001 | 7.96 |
+Final k (batches 21–120) = 1.00025 ± 0.00070. With inactive = 0 it would be 1.00540, biased **high** by ~500 pcm.
+
+- Batch 1 starts every neutron at the centre. A neutron born at the centre is ~8.7 cm from any escape route, so it rarely leaks → too many fissions → k too HIGH.
+- Fission sites then spread out (mean distance from centre 4.0 → 5.9 cm). Once they fill the sphere (~batch 5), leakage reaches its true value and k settles to ≈1.
+- Shannon entropy measures that spreading. It rises from 6.9 and levels off at ~7.96 by batch ~5. Flat entropy = converged source = safe to start averaging. 20 inactive batches is comfortably enough here.
+- Entropy mesh size is a *measuring-instrument* choice. It doesn't change the physics. A mesh from −50 to +50 cm puts the whole sphere into very few boxes, so the entropy barely changes and can't tell you whether the source converged.
