@@ -46,3 +46,15 @@ Lesson: OpenMC checks for these mistakes and stops, but only for gross errors. A
 ## Step 2c: pictures (step2c_visualize.py)
 - geometry_annotated.png: surface / regions / cell labelled on 2D slices
 - geometry_3d.png: 3D render with `openmc.SolidRayTracePlot`
+
+## Step 3: settings (step3_settings.py)
+- Eigenvalue mode runs in **generations (batches)**: the fission sites from one batch are the starting points of the next. k per batch = neutrons produced / neutrons started.
+- `particles=10000, batches=120, inactive=20` → 100 active batches, 1,000,000 histories averaged into k-eff, 1,200,000 simulated.
+- **Inactive batches** exist because the starting source is a guess (here, a point at the centre). Early batches still "remember" that wrong guess and would bias k. *(This is the answer to Stage 0 Q2: it is about simulation generations, not fuel-management batches.)*
+- **Shannon entropy** (on `entropy_mesh`): one number per batch describing how spread out the fission source is. When it levels off, the source has converged and the inactive batches can end. We'll see it in the step 5 output.
+- The source has no energy specified, so OpenMC uses its default: a Watt fission spectrum (mean ≈ 2 MeV).
+
+### Check questions (step 3)
+1. The entropy mesh spans −9 to +9 cm. Why not −50 to +50 cm?
+2. If you set `inactive = 0`, would the final k-eff be too high, too low, or unaffected? Why?
+3. Why is a point source at the centre a deliberately bad first guess for this sphere?
