@@ -73,3 +73,28 @@ Final k (batches 21–120) = 1.00025 ± 0.00070. With inactive = 0 it would be 1
 - Fission sites then spread out (mean distance from centre 4.0 → 5.9 cm). Once they fill the sphere (~batch 5), leakage reaches its true value and k settles to ≈1.
 - Shannon entropy measures that spreading. It rises from 6.9 and levels off at ~7.96 by batch ~5. Flat entropy = converged source = safe to start averaging. 20 inactive batches is comfortably enough here.
 - Entropy mesh size is a *measuring-instrument* choice. It doesn't change the physics. A mesh from −50 to +50 cm puts the whole sphere into very few boxes, so the entropy barely changes and can't tell you whether the source converged.
+
+## Step 4: tallies (step4_tallies.py)
+k-eff is computed automatically. Everything else must be requested: **tally = filters × scores**.
+- **Filters** select *where / which energy / which cell* (CellFilter, EnergyFilter, MeshFilter, ...).
+- **Scores** select *what* is counted (flux, fission, nu-fission, absorption, (n,gamma), ...).
+- `nuclides` splits a reaction rate by isotope.
+- In eigenvalue mode, results are **per source neutron**.
+
+| Tally | Filters | Scores | Question |
+|---|---|---|---|
+| 1 spectrum | cell × 200 log energy bins (0.01 eV–20 MeV) | flux | fast or thermal system? |
+| 2 reactions | cell; nuclides U234/U235/U238/total | fission, nu-fission, absorption, (n,γ) | where do neutrons go? |
+| 3 radial flux | spherical mesh, 20 shells | flux, fission | how does flux fall toward the surface? |
+
+Bookkeeping that ties it together (per source neutron):
+- nu-fission (total) = neutrons produced ≈ k-eff
+- absorption (total) = neutrons absorbed
+- **leakage = 1 − absorption**, since every neutron is either absorbed or leaks
+
+Gotcha: creating two identical `CellFilter(core)` objects → `IDWarning`. Create one filter and reuse it.
+
+### Check questions (predict before step 5/6)
+1. Where on the energy axis (0.01 eV … 20 MeV) do you expect Godiva's spectrum to peak? Where would a water-moderated reactor's thermal peak be?
+2. Per source neutron, roughly what number will total nu-fission give? Will the leakage fraction be more or less than half?
+3. From the centre to the surface, will the flux be flat, rising, or falling? Why?
