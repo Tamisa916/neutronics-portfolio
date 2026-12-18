@@ -34,3 +34,15 @@ python step1_materials.py
 1. The cell's region in geometry.xml is `"-1"`. What would `"+1"` mean, and why would that model break?
 2. Using the atom densities above, roughly what is the U-235 enrichment in atom %?
 3. If you deleted `boundary_type="vacuum"`, what do you think OpenMC would do with a neutron that reaches r = 8.74 cm?
+
+## Step 2b: breaking it on purpose (step2b_break_it.py)
+| Change | OpenMC's reaction | Why |
+|---|---|---|
+| region `+sphere` instead of `-sphere` | `ERROR: Exceeded maximum number of source rejections per sample` | The source is at the origin, which is now in no cell. OpenMC can't place a starting neutron anywhere. If it could run, the "outside" region is infinite uranium, so nothing could ever leak. |
+| no `boundary_type="vacuum"` | `ERROR: No boundary conditions were applied to any surfaces!` | Without a boundary, a neutron that leaves the sphere is in undefined space (a "lost particle"). OpenMC refuses to start rather than lose neutrons. |
+
+Lesson: OpenMC checks for these mistakes and stops, but only for gross errors. A wrong radius or density runs without complaint.
+
+## Step 2c: pictures (step2c_visualize.py)
+- geometry_annotated.png: surface / regions / cell labelled on 2D slices
+- geometry_3d.png: 3D render with `openmc.SolidRayTracePlot`
