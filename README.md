@@ -6,6 +6,7 @@ A self-directed project in reactor and fusion neutronics using open-source tools
 | Stage | Topic | Status |
 |---|---|---|
 | 0 | Environment + sanity check (bare HEU sphere) | done |
+| L1 | Lesson 1: Godiva built step by step (see SUMMARY.md) | done |
 | 1 | Fundamentals: own 1D diffusion solver + toy Monte Carlo, checked against analytical results and OpenMC | next |
 | 2 | Validation against ICSBEP critical benchmarks (Godiva, Jezebel, one thermal lattice) | planned |
 | 3 | Capstone: fusion breeding blanket, with tritium breeding ratio (TBR) and magnet shielding | planned |
