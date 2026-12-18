@@ -1,0 +1,35 @@
+k-eff            = 1.00025 +/- 0.00070
+nu-fission       = 0.9999  (neutrons produced per source neutron ~ k)
+fission          = 0.3851
+nu (per fission) = 2.596
+capture (n,g)    = 0.0445
+absorption       = 0.4296
+(n,2n)           = 0.0026
+leakage = 1 + (n,2n) - absorption = 0.5730
+(naive 1 - absorption           = 0.5704  <- misses (n,2n))
+
+reaction tally as a table:
+nuclide      score     mean    std. dev.
+   U234    fission 0.003119 2.614528e-06
+   U234 nu-fission 0.008239 7.010552e-06
+   U234 absorption 0.003621 2.850308e-06
+   U234  (n,gamma) 0.000502 8.103789e-07
+   U234     (n,2n) 0.000009 1.130532e-07
+   U235    fission 0.378594 3.564456e-04
+   U235 nu-fission 0.982169 8.933277e-04
+   U235 absorption 0.421041 4.250096e-04
+   U235  (n,gamma) 0.042448 7.671156e-05
+   U235     (n,2n) 0.002446 1.702501e-05
+   U238    fission 0.003395 4.919001e-06
+   U238 nu-fission 0.009479 1.403960e-05
+   U238 absorption 0.004943 5.020504e-06
+   U238  (n,gamma) 0.001547 2.332583e-06
+   U238     (n,2n) 0.000165 1.517536e-06
+  total    fission 0.385108 3.591253e-04
+  total nu-fission 0.999888 9.017699e-04
+  total absorption 0.429605 4.300009e-04
+  total  (n,gamma) 0.044497 7.972368e-05
+  total     (n,2n) 0.002619 1.850390e-05
+
+spectrum peak at 1.17 MeV
+flux at surface / centre = 0.22

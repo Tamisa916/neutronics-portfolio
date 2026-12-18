@@ -119,7 +119,25 @@ Lesson: when objects are created in different scripts, give them explicit IDs, a
 | total nu-fission (neutrons produced) | 0.9999 (≈ k) |
 | total fission | 0.385 → ν = 0.9999 / 0.385 ≈ 2.60 neutrons per fission |
 | total absorption | 0.430 (fission 0.385 + capture 0.045) |
-| leakage | 0.573 |
+| (n,2n) extra neutrons | 0.0026 |
+| leakage = 1 + (n,2n) − absorption | 0.573 (OpenMC: 0.5726 ± 0.0005) |
 | U-235 share of fissions | 98.3% |
 | spectrum peak (per log-energy bin) | 1.1–1.2 MeV; < 3% of flux below 100 keV; nothing below 1 eV |
 | flux at surface / centre | 0.22 |
+
+## Step 6: results (step6_results.py → step6_output.txt, results_*.png)
+- `openmc.StatePoint("statepoint.120.h5")` opens the results file; `sp.keff` gives k with uncertainty.
+- `sp.get_tally(name=...)` fetches a tally; `.get_values(scores=[...], nuclides=[...])` or `.get_pandas_dataframe()` gives the numbers.
+- **Spectrum** is plotted as *flux per unit lethargy* (flux ÷ bin width in ln E), the standard for log energy axes. Godiva peaks at 1.17 MeV with zero thermal flux: a fast system.
+- **Radial**: flux and fission rate fall to 0.22 of the centre value at the surface. Fission follows flux because the material is uniform.
+- **Neutron balance**, checked: naive "leakage = 1 − absorption" gave 0.5704 vs OpenMC's 0.5726, a 45σ mismatch. The missing term is (n,2n): fast neutrons knocking out a second neutron (+0.0026). Correct balance: `1 + (n,2n) = absorption + leakage` → 0.5730 ✓.
+  Lesson: when your bookkeeping disagrees with the code by much more than the statistical error, there's physics you left out. Find it; don't round it away.
+
+## Lesson 1 summary: what you should now be able to explain
+1. The 4 inputs (materials, geometry, settings, tallies) → XML → `openmc` → statepoint → post-processing.
+2. Surface/region/cell, and why the vacuum boundary = leakage.
+3. Generations, inactive batches, Shannon entropy, and why a centre point source biases k **high**.
+4. σ ∝ 1/√N, and why ±70 pcm is good enough against a ±100 pcm experiment.
+5. ν (≈2.6 per fission) vs nu-fission tally (≈k per source neutron).
+6. Godiva: 57% leaks, 4% captured, 39% fissions; fast spectrum peaking ~1 MeV.
+7. Two silent bugs we hit: wrong API for the version (loud), mesh ID clash (silent). Always check bin counts and balances.

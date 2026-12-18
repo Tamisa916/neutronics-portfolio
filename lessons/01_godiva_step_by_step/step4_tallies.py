@@ -31,12 +31,14 @@ tallies.append(t_spec)
 # Answers: where do neutrons go? (fission vs capture vs leakage)
 #   nu-fission : neutrons PRODUCED by fission
 #   absorption : neutrons LOST to absorption (fission + capture)
-# Every neutron either gets absorbed or leaks, so
-#   leakage fraction = 1 - absorption   (per source neutron)
+#   (n,2n)     : a fast neutron knocks out 2 neutrons -> +1 extra neutron
+# Neutron balance (per source neutron):
+#   1 + (n,2n) = absorption + leakage
+#   leakage    = 1 + (n,2n) - absorption
 t_rx = openmc.Tally(tally_id=2, name="reactions")
 t_rx.filters = [cell_filter]
 t_rx.nuclides = ["U234", "U235", "U238", "total"]
-t_rx.scores = ["fission", "nu-fission", "absorption", "(n,gamma)"]
+t_rx.scores = ["fission", "nu-fission", "absorption", "(n,gamma)", "(n,2n)"]
 tallies.append(t_rx)
 
 # --- Tally 3: flux vs radius ---------------------------------------------------

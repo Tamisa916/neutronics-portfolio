@@ -27,7 +27,7 @@
          License | https://docs.openmc.org/en/latest/license.html
          Version | 0.16.0
      Commit Hash | 617d35a5063c57796b43428bc401e627d2011046
-       Date/Time | 2026-12-18 18:56:32
+       Date/Time | 2026-12-18 19:01:34
   OpenMP Threads | 4
 
  Reading settings XML file...
@@ -174,21 +174,21 @@
 
  =======================>     TIMING STATISTICS     <=======================
 
- Total time for initialization     = 6.6730e-01 seconds
-   Reading cross sections          = 6.6257e-01 seconds
- Total time in simulation          = 2.6396e+00 seconds
-   Time in transport only          = 2.4103e+00 seconds
-   Time in inactive batches        = 2.0095e-01 seconds
-   Time in active batches          = 2.4386e+00 seconds
-   Time synchronizing fission bank = 1.2447e-01 seconds
-     Sampling source sites         = 1.0548e-01 seconds
-     SEND/RECV source sites        = 1.8939e-02 seconds
-   Time accumulating tallies       = 1.3777e-02 seconds
-   Time writing statepoints        = 6.0021e-03 seconds
- Total time for finalization       = 4.0059e-04 seconds
- Total time elapsed                = 3.3142e+00 seconds
- Calculation Rate (inactive)       = 995252 particles/second
- Calculation Rate (active)         = 410068 particles/second
+ Total time for initialization     = 1.3415e+00 seconds
+   Reading cross sections          = 1.3276e+00 seconds
+ Total time in simulation          = 2.7403e+00 seconds
+   Time in transport only          = 2.5094e+00 seconds
+   Time in inactive batches        = 2.4511e-01 seconds
+   Time in active batches          = 2.4952e+00 seconds
+   Time synchronizing fission bank = 1.2694e-01 seconds
+     Sampling source sites         = 1.0750e-01 seconds
+     SEND/RECV source sites        = 1.9382e-02 seconds
+   Time accumulating tallies       = 1.3338e-02 seconds
+   Time writing statepoints        = 9.4764e-03 seconds
+ Total time for finalization       = 7.3074e-04 seconds
+ Total time elapsed                = 4.0914e+00 seconds
+ Calculation Rate (inactive)       = 815951 particles/second
+ Calculation Rate (active)         = 400765 particles/second
 
  ============================>     RESULTS     <============================
 
