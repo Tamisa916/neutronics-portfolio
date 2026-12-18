@@ -42,7 +42,10 @@ tallies.append(t_rx)
 # --- Tally 3: flux vs radius ---------------------------------------------------
 # A spherical mesh: 20 shells from r = 0 to the surface.
 # Answers: how does the flux fall off towards the surface (leakage)?
-shells = openmc.SphericalMesh(r_grid=np.linspace(0.0, 8.7407, 21))
+# mesh_id=2 is REQUIRED: the entropy mesh in step 3 is mesh 1. Without an
+# explicit ID both scripts auto-number their mesh "1", tallies.xml says "mesh 1",
+# and OpenMC silently uses the 8x8x8 entropy mesh instead -> wrong tally, no error.
+shells = openmc.SphericalMesh(r_grid=np.linspace(0.0, 8.7407, 21), mesh_id=2)
 t_rad = openmc.Tally(tally_id=3, name="radial flux")
 t_rad.filters = [openmc.MeshFilter(shells)]
 t_rad.scores = ["flux", "fission"]

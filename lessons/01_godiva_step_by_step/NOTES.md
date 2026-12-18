@@ -98,3 +98,28 @@ Gotcha: creating two identical `CellFilter(core)` objects → `IDWarning`. Creat
 1. Where on the energy axis (0.01 eV … 20 MeV) do you expect Godiva's spectrum to peak? Where would a water-moderated reactor's thermal peak be?
 2. Per source neutron, roughly what number will total nu-fission give? Will the leakage fraction be more or less than half?
 3. From the centre to the surface, will the flux be flat, rising, or falling? Why?
+
+## Step 5: the run (step5_run.sh → step5_output.log)
+Reading the console output, top to bottom:
+1. **Header**: version, threads.
+2. **Reading ...**: XML inputs, then one cross-section file per nuclide (`Reading U235 from ...ENDFB-8.1-NNDC_U235.h5`). Data temperature 294 K.
+3. **Batch table**: `Bat./Gen.  k  Entropy  Average k`
+   - batches 1–20: k and entropy only (inactive, not averaged)
+   - batches 21–120: running average with its uncertainty, which shrinks as batches accumulate (±0.0052 at batch 23 → ±0.0009 at 120)
+4. **Timing**: ~3.6 s total, ~470,000 neutrons/s.
+5. **Results**: k is estimated three independent ways (collision, track-length, absorption) and combined into **1.00025 ± 0.00070**. **Leakage fraction = 0.573**: 57% of neutrons escape.
+
+### Bug found and fixed: mesh ID clash (silent!)
+The entropy mesh (step 3) and spherical tally mesh (step 4) were made in separate scripts and both got automatic ID 1. tallies.xml said "mesh 1", and OpenMC used the 8×8×8 entropy mesh → radial tally had 512 bins instead of 20. **No error, no warning.** Fix: explicit `mesh_id=1` and `mesh_id=2`.
+Lesson: when objects are created in different scripts, give them explicit IDs, and check that each tally has the number of bins you expect.
+
+### Results vs predictions (per source neutron)
+| Quantity | Value |
+|---|---|
+| total nu-fission (neutrons produced) | 0.9999 (≈ k) |
+| total fission | 0.385 → ν = 0.9999 / 0.385 ≈ 2.60 neutrons per fission |
+| total absorption | 0.430 (fission 0.385 + capture 0.045) |
+| leakage | 0.573 |
+| U-235 share of fissions | 98.3% |
+| spectrum peak (per log-energy bin) | 1.1–1.2 MeV; < 3% of flux below 100 keV; nothing below 1 eV |
+| flux at surface / centre | 0.22 |
