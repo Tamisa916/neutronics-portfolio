@@ -1,0 +1,30 @@
+/opt/mm/root/envs/nx/lib/python3.12/site-packages/openmc/mixin.py:72: IDWarning: Another Filter instance already exists with id=1.
+  warn(msg, IDWarning)
+bare                       k = 0.99925 +/- 0.00066
+light: heavy water   t= 2.0 cm  k = 1.08365 +/- 0.00078   leakage = 0.528
+light: heavy water   t= 5.0 cm  k = 1.15316 +/- 0.00076   leakage = 0.487
+light: heavy water   t=10.0 cm  k = 1.21841 +/- 0.00083   leakage = 0.446
+light: heavy water   t=15.0 cm  k = 1.26057 +/- 0.00080   leakage = 0.422
+light: heavy water   t=20.0 cm  k = 1.28977 +/- 0.00095   leakage = 0.405
+heavy: steel         t= 2.0 cm  k = 1.08151 +/- 0.00070   leakage = 0.533
+heavy: steel         t= 5.0 cm  k = 1.14545 +/- 0.00074   leakage = 0.500
+heavy: steel         t=10.0 cm  k = 1.19650 +/- 0.00079   leakage = 0.470
+heavy: steel         t=15.0 cm  k = 1.22347 +/- 0.00078   leakage = 0.449
+heavy: steel         t=20.0 cm  k = 1.24162 +/- 0.00073   leakage = 0.430
+fertile: U-238       t= 2.0 cm  k = 1.10859 +/- 0.00072   leakage = 0.514
+fertile: U-238       t= 5.0 cm  k = 1.19536 +/- 0.00079   leakage = 0.450
+fertile: U-238       t=10.0 cm  k = 1.26144 +/- 0.00089   leakage = 0.360
+fertile: U-238       t=15.0 cm  k = 1.28541 +/- 0.00094   leakage = 0.275
+fertile: U-238       t=20.0 cm  k = 1.29318 +/- 0.00090   leakage = 0.199
+
+balance at 10 cm (per source neutron):
+  bare                 fission core 0.385  fission refl 0.000  capture core 0.045  capture refl 0.000  leak 0.573  nu-fission refl 0.000
+  light: heavy water   fission core 0.476  fission refl 0.000  capture core 0.079  capture refl 0.001  leak 0.446  nu-fission refl 0.000
+  heavy: steel         fission core 0.464  fission refl 0.000  capture core 0.059  capture refl 0.009  leak 0.470  nu-fission refl 0.000
+  fertile: U-238       fission core 0.444  fission refl 0.044  capture core 0.061  capture refl 0.097  leak 0.360  nu-fission refl 0.124
+
+fraction of core flux below 0.625 eV (thermal):
+  bare                 0.0000
+  light: heavy water   0.0001
+  heavy: steel         0.0000
+  fertile: U-238       0.0000
