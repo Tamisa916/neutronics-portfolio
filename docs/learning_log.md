@@ -49,7 +49,26 @@ Result: k-eff = 1.00025 ± 0.00070 for the bare HEU sphere (experiment: 1.0000 �
 | nu-fission per source neutron; leakage more/less than half? | > 2; less than half leaks | Wrong. I confused ν (≈2.6 per *fission*) with the nu-fission tally (≈ k ≈ 1 per *source neutron*). 57% leaks: more than half. |
 | Flux from centre to surface? | falling, due to leakage | ✓ Surface flux = 0.22 × centre. |
 
-## Lesson 2: reflectors (to be answered in my own words)
-1. Why does U-238 give the most k at thin thicknesses, but heavy water catches up at 20 cm and is still rising?
-2. Heavy water increased *capture* in the core (0.045 → 0.079). Why would slowed-down neutrons be captured more?
-3. A reflected core needs less uranium to be critical. If you were designing a small reactor, what would be the downside of each reflector?
+## Lesson 2: reflectors
+Results used below: lessons/02_reflectors/NOTES.md (k at 10 cm: U-238 1.261, D₂O 1.218, steel 1.197).
+
+### 1. Why does U-238 lead at thin thicknesses, while heavy water catches up at 20 cm?
+- **My answer:** U-238 interacts with fast neutrons and can produce fissile atoms; heavy water absorbs and moderates at a thick thickness.
+- **Verdict:** partly right, one claim wrong.
+- **Corrected:**
+  - U-238 leads for two reasons. (a) It's very dense (19 g/cm³), so a thin layer already scatters many neutrons back. (b) It **fast-fissions**: 0.044 fissions per source neutron at 10 cm, producing 0.124 extra neutrons.
+  - "Produces fissile atoms" (U-238 capture → Pu-239) is true over months of operation, but it does **not** help k now: in a static calculation, a capture *removes* a neutron.
+  - Heavy water does **not** absorb much: 0.001 per neutron, the lowest of all three. It needs thickness because D₂O is a light, low-density material: neutrons travel a long way and need many collisions before turning back. So it keeps improving past 20 cm, while U-238 has nearly saturated.
+
+### 2. Why did heavy water increase capture in the core (0.045 → 0.079)?
+- **My answer:** didn't know.
+- **Corrected:** D₂O sends back *slowed-down* neutrons (the 1 eV–100 keV tail in spectra.png). At those energies U-235 has resonances where the chance of capture relative to fission is much higher than for fast neutrons. The small U-238 content in the core also captures strongly in its resonances. So slower neutrons → more captures per absorption, even though total fissions also rose (0.385 → 0.476).
+- Confidence: likely. Our tally didn't split capture by nuclide and energy. To verify, add a nuclide + energy filter to the core capture tally.
+
+### 3. Downside of each reflector for a small reactor?
+- **My answer:** the thickness takes up a lot of space.
+- **Verdict:** too general; it's also half-backwards. A reflector lets the *core* be smaller, so total size can shrink. The question asked what is specific to each material.
+- **Corrected:**
+  - **Heavy water:** needs the most thickness for full effect; it's a liquid, so it needs a tank and coolant; expensive; produces tritium (D + n → T); returning slow neutrons cause a power spike at the core surface.
+  - **Steel:** smallest gain; captures neutrons; becomes radioactive by activation (e.g. Mn-54, Co-60 from cobalt impurities).
+  - **U-238:** very heavy; fissions, so it makes heat and fission products in the reflector, which then needs cooling; breeds Pu-239 (proliferation concern); and, as part of the fission chain, it changes the reactor's control and safety behaviour.
