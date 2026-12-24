@@ -72,3 +72,23 @@ Results used below: lessons/02_reflectors/NOTES.md (k at 10 cm: U-238 1.261, D�
   - **Heavy water:** needs the most thickness for full effect; it's a liquid, so it needs a tank and coolant; expensive; produces tritium (D + n → T); returning slow neutrons cause a power spike at the core surface.
   - **Steel:** smallest gain; captures neutrons; becomes radioactive by activation (e.g. Mn-54, Co-60 from cobalt impurities).
   - **U-238:** very heavy; fissions, so it makes heat and fission products in the reflector, which then needs cooling; breeds Pu-239 (proliferation concern); and, as part of the fission chain, it changes the reactor's control and safety behaviour.
+
+## Stage 1: diffusion theory
+Equation: `-D∇²φ (leakage) + Σa φ (absorption) = (1/k) νΣf φ (production)`. Godiva: k∞ = 2.327, diffusion k = 0.951, OpenMC k = 1.000.
+
+### 1. Which term is leakage? What is k if D = 0?
+- **My answer:** the first term. With D = 0, k would be the ratio of absorption in the current generation to production in the next.
+- **Verdict:** first part ✓; second part inverted and incomplete.
+- **Corrected:** D = 0 removes leakage, so k = νΣf / Σa = **k∞ = 2.33** (production ÷ absorption, not the other way round). Physically: neutrons can't move away from where they're born, so nothing ever escapes. It's the same as an infinitely large sphere. Godiva would be 2.3× supercritical without leakage. Leakage removes more than half of its neutrons.
+
+### 2. Show why overestimated leakage gives k = 0.951
+- **My answer:** didn't know.
+- **Corrected:** k = k∞ × P_NL, where P_NL = 1 − leakage.
+  - Diffusion: 2.327 × (1 − 0.591) = 2.327 × 0.409 = **0.951**
+  - With OpenMC's leakage: 2.327 × (1 − 0.573) = 2.327 × 0.427 ≈ **0.99**
+  - A leakage error of only 0.018 becomes a 4–5% error in k, because every neutron that doesn't leak is worth k∞ = 2.3 neutrons. Small errors in leakage are amplified by k∞.
+
+### 3. Why does diffusion work better for a 3 m power reactor than for Godiva?
+- **My answer:** because of size.
+- **Verdict:** a label, not a mechanism (same pattern as "more U-235" and "takes space").
+- **Corrected:** size *measured in mean free paths* is what matters. Diffusion assumes each neutron collides many times before reaching a surface, so the flux is smooth and almost the same in every direction. Godiva's radius is only ~3.5 mean free paths: a large fraction of the sphere is near the vacuum surface, where the flux is strongly directional (everything heading outward is lost), and diffusion can't represent that. A power reactor core is ~150 cm in radius with a ~1 cm mean free path (~150 mean free paths), so the surface region is a tiny fraction of the core.
