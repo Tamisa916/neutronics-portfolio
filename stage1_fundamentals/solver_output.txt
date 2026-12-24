@@ -1,0 +1,24 @@
+analytical k (vacuum BC, same as solver) = 0.980098
+analytical k (step-2 shortcut BC)        = 0.950632
+
+  shells    k (numerical)   error vs analytical [pcm]
+       5    0.989540       +944.17
+      10    0.982467       +236.91
+      20    0.980691        +59.28
+      40    0.980247        +14.82
+      80    0.980135         +3.71
+     160    0.980108         +0.93
+     320    0.980101         +0.23
+
+  error falls as N^-2.00  (2nd-order method expected: N^-2)
+
+power iteration: converged in 20 iterations, k = 0.980108
+  iter   k
+     1   0.908514
+     2   0.960001
+     3   0.974033
+     5   0.979513
+    10   0.980106
+    20   0.980108
+
+critical radius: numerical 8.9446 cm, analytical (vacuum BC) 8.9446 cm, step-2 shortcut 9.2415 cm, OpenMC/experiment 8.74 cm
