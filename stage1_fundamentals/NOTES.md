@@ -39,6 +39,7 @@ Checks: Σt − Σs = Σa ✓ (bookkeeping), ν = 2.60 ✓ (matches Lesson 1).
 | leakage fraction | 0.591 | 0.573 |
 | **critical radius** | **9.24 cm** | 8.74 cm |
 
+*(Step 3 found that this used a crude boundary shortcut. Corrected numbers are in step 3: k = 0.980, R_crit = 8.94 cm.)*
 - Diffusion is off by **−4,900 pcm** in k and +0.5 cm (6%) in critical radius. That's 50–70× bigger than the Monte Carlo statistical uncertainty: a real model error.
 - It **overestimates leakage** (0.591 vs 0.573), so it predicts lower k and needs a bigger sphere.
 - The flux shape (analytical_vs_openmc.png) matches well in the centre but diffusion overestimates flux near the surface.
@@ -48,7 +49,36 @@ Checks: Σt − Σs = Σa ✓ (bookkeeping), ν = 2.60 ✓ (matches Lesson 1).
 
 Note: these one-group constants were averaged using OpenMC's exact spectrum, so this is diffusion's *best case*. With a guessed spectrum it would be worse.
 
+## Step 3: numerical solver (step3_numerical_solver.py → solver_output.txt)
+**Method:** split the sphere into N shells, write a neutron balance per shell (leakage to neighbours via Fick's law, absorption, production), giving a matrix equation `M φ = (1/k) F φ`. Solve with **power iteration**: the deterministic twin of OpenMC's generations. Each iteration uses the previous flux as the fission source and updates k.
+
+**Verification (does the code solve the equation correctly?):**
+| Shells N | k | error vs analytical |
+|---|---|---|
+| 5 | 0.98954 | +944 pcm |
+| 20 | 0.98069 | +59 pcm |
+| 80 | 0.98014 | +3.7 pcm |
+| 320 | 0.98010 | +0.2 pcm |
+Error ∝ 1/N² exactly, as expected for this second-order method. Power iteration converges in 20 iterations, starting from k = 0.909, a similar pattern to OpenMC's inactive batches.
+
+### Bug found: two different boundary conditions (and step 2 corrected)
+The first comparison showed a constant 2,950 pcm gap that didn't shrink with N, which meant it wasn't a discretization error. Two tests proved the cause:
+- Analytical solution with the *solver's* boundary condition: 0.980098 vs solver 0.980101 ✓
+- Solver with *step 2's* boundary condition: converges to 0.950632, exactly step 2 ✓
+
+| Boundary condition | k | Critical radius |
+|---|---|---|
+| Step 2 shortcut: sin(Br)/r reaches zero at R + 2.13 D | 0.951 | 9.24 cm |
+| **Vacuum condition at the real surface**: flux extrapolates *linearly* to zero at R + 2.13 D | **0.980** | **8.94 cm** |
+| OpenMC (Monte Carlo) / experiment | 1.000 | 8.74 cm |
+
+The shortcut is only accurate when 2.13 D ≪ R (large reactors). Here 2.13 D = 2.5 cm ≈ 30% of R, so it costs ~3,000 pcm. **The better diffusion result is k = 0.980 (−2,000 pcm from Monte Carlo), not 0.951.** The remaining −2,000 pcm is the real limitation of diffusion theory for a system only ~3.5 mean free paths across.
+
+Lesson: test a solver against a reference with *exactly* the same assumptions. A constant offset that doesn't change with mesh size means different equations, not a discretization error.
+
 ## Check questions
 1. In the equation, which term is leakage? What would k be if D = 0, and what does that physically mean?
 2. Diffusion overestimates leakage. Using k = k∞ × P_NL and the numbers above, show why that gives k = 0.951 instead of ~1.
 3. Why should diffusion work better for a 3 m power reactor than for Godiva?
+4. (step 3) Power iteration and OpenMC's batches both start from a guess and converge. What plays the role of the "fission source" in each?
+5. (step 3) If the error at N = 20 is 59 pcm, roughly what will it be at N = 40? Why?

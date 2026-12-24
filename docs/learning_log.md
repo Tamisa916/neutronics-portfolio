@@ -74,7 +74,7 @@ Results used below: lessons/02_reflectors/NOTES.md (k at 10 cm: U-238 1.261, D�
   - **U-238:** very heavy; fissions, so it makes heat and fission products in the reflector, which then needs cooling; breeds Pu-239 (proliferation concern); and, as part of the fission chain, it changes the reactor's control and safety behaviour.
 
 ## Stage 1: diffusion theory
-Equation: `-D∇²φ (leakage) + Σa φ (absorption) = (1/k) νΣf φ (production)`. Godiva: k∞ = 2.327, diffusion k = 0.951, OpenMC k = 1.000.
+Equation: `-D∇²φ (leakage) + Σa φ (absorption) = (1/k) νΣf φ (production)`. Godiva: k∞ = 2.327, diffusion k = 0.951 with the step 2 boundary shortcut (0.980 with the proper vacuum condition, step 3), OpenMC k = 1.000.
 
 ### 1. Which term is leakage? What is k if D = 0?
 - **My answer:** the first term. With D = 0, k would be the ratio of absorption in the current generation to production in the next.

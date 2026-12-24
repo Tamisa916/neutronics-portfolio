@@ -170,8 +170,9 @@ if __name__ == "__main__":
         v = 4 / 3 * np.pi * np.diff(e ** 3)
         ax.plot(0.5 * (e[1:] + e[:-1]), (fl / v) / (fl[0] / v[0]), "o", ms=4,
                 label="OpenMC (Monte Carlo)")
-    ax.set(xlabel="radius [cm]", ylabel="flux relative to centre", ylim=(0, 1.05),
-           title="Solver = diffusion theory; both differ from Monte Carlo near the surface", fontsize=10)
+    ax.set(xlabel="radius [cm]", ylabel="flux relative to centre", ylim=(0, 1.05))
+    ax.set_title("Solver = diffusion theory; both differ from Monte Carlo near the surface",
+                 fontsize=10)
     ax.legend()
     fig.tight_layout()
     fig.savefig(here / "solver_flux.png", dpi=150)
